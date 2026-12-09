@@ -88,7 +88,7 @@ const ADVANCE_ACTIONS: AdvanceActions = {
 import { useBranchTheme } from "@/app/components/branch-theme";
 import SettingsModal, { type SettingsActions } from "@/app/_terminals/settings/settings-modal";
 import type { ShopProfile } from "@/lib/shop";
-import { Palette, LayoutDashboard, Clock as ClockIcon, Wallet, Check as CheckIcon, Eye as EyeIcon, Percent as PercentIcon, CalendarDays as CalendarIcon, Search as SearchIcon } from "lucide-react";
+import { Palette, Clock as ClockIcon, Wallet, Check as CheckIcon, Eye as EyeIcon, Percent as PercentIcon, CalendarDays as CalendarIcon, Search as SearchIcon } from "lucide-react";
 import OrderDetailsModal from "@/app/_terminals/order-details-modal";
 import BillGeneratedModal from "@/app/_terminals/bill-generated-modal";
 import { PrintSettingsModal } from "@/app/_terminals/advance/shared";
@@ -1662,13 +1662,6 @@ export default function POS2Billing({ role, userName, shop: initialShop }: Termi
                     <Palette className="w-5 h-5" />
                     Settings
                   </button>
-                  <a
-                    href="/admin"
-                    className="w-full flex items-center gap-4 px-4 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer text-white font-bold hover:bg-white/10 hover:text-white"
-                  >
-                    <LayoutDashboard className="w-5 h-5" />
-                    Admin Panel
-                  </a>
                 </>
               )}
 

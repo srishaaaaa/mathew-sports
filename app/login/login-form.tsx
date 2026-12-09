@@ -9,48 +9,34 @@ import {
   Loader2,
   Lock,
   ShieldCheck,
+  ReceiptText,
+  BarChart3,
+  Zap,
+  ScanBarcode,
 } from "lucide-react";
-import type { BranchId, ThemeColors } from "@/lib/branches/types";
 import { loginAction } from "./actions";
 
-export type LoginBranch = {
-  id: BranchId;
-  shopName: string;
-  tagline: string;
-  address: string;
-  logo: string;
-  logoBg: string;
-  colors: ThemeColors;
-};
+// Neutral, shop-agnostic palette.
+const vars = {
+  "--l-accent": "#2DD4BF",
+  "--l-accent-dark": "#0D9488",
+  "--l-on-accent": "#04201C",
+} as CSSProperties;
 
-type Accent = { accent: string; accentDark: string; onAccent: string };
+const FEATURES = [
+  { icon: ReceiptText, label: "Fast billing", text: "Ring up sales and print invoices in seconds." },
+  { icon: BarChart3, label: "Live analytics", text: "Sales, stock and trends at a glance." },
+  { icon: Zap, label: "Works anywhere", text: "A, thermal and phone-friendly receipts." },
+];
 
-// On this dark screen the accent must glow. Themes whose primary is near-black
-// (e.g. "Night Court", "Noir & Rose") swap to their lettering colour instead.
-function accentFor(c: ThemeColors): Accent {
-  const hex = c.primary.replace("#", "");
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance < 0.12
-    ? { accent: c.onPrimary, accentDark: c.primaryLight, onAccent: c.primary }
-    : { accent: c.primary, accentDark: c.primaryDark, onAccent: c.onPrimary };
-}
-
-export default function LoginForm({ branch }: { branch: LoginBranch }) {
+export default function LoginForm() {
   const [passcode, setPasscode] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const a = accentFor(branch.colors);
-  const orbA = a.accent;
-  const orbB = branch.colors.primaryLight;
-
-  const vars = {
-    "--l-accent": a.accent,
-    "--l-accent-dark": a.accentDark,
-    "--l-on-accent": a.onAccent,
-  } as CSSProperties;
+  const orbA = "#2DD4BF";
+  const orbB = "#6366F1";
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,32 +76,36 @@ export default function LoginForm({ branch }: { branch: LoginBranch }) {
       <div className="relative z-10 w-full max-w-6xl flex flex-col lg:flex-row items-center gap-12 lg:gap-20 py-8">
         {/* ── Left: branding ─────────────────────────────────── */}
         <div className="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
-          <div
-            className="w-24 h-24 rounded-3xl overflow-hidden border border-white/10 shadow-2xl mb-8 p-1.5 group hover:scale-105 transition-transform duration-500 animate-in fade-in zoom-in-90"
-            style={{ backgroundColor: branch.logoBg }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={branch.logo}
-              alt={`${branch.shopName} logo`}
-              className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500"
-            />
+          <div className="w-20 h-20 rounded-3xl border border-white/10 shadow-2xl mb-8 flex items-center justify-center bg-gradient-to-br from-[var(--l-accent)] to-[var(--l-accent-dark)] text-[var(--l-on-accent)] hover:scale-105 transition-transform duration-500 animate-in fade-in zoom-in-90">
+            <ScanBarcode className="w-10 h-10" strokeWidth={2} />
           </div>
 
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full mb-6 backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[var(--l-accent)] animate-pulse transition-colors duration-500" />
             <span className="text-[10px] font-bold text-white/80 tracking-widest uppercase">
-              {`System Online · ${branch.tagline}`}
+              System Online
             </span>
           </div>
 
           <h1 className="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/40 tracking-tight leading-[1.1] mb-6">
-            Next-Gen <br /> POS Control.
+            POS Billing <br /> System.
           </h1>
-          <p className="text-white/50 text-base md:text-lg font-medium leading-relaxed max-w-md">
-            Seamlessly manage orders, analytics, and digital invoices for{" "}
-            <span className="text-white/80">{branch.shopName}</span> through a unified, hyper-fast portal.
+          <p className="text-white/50 text-base md:text-lg font-medium leading-relaxed max-w-md mb-8">
+            Manage sales, invoices and reports from one fast, simple portal.
           </p>
+          <ul className="space-y-4 text-left">
+            {FEATURES.map(({ icon: Icon, label, text }) => (
+              <li key={label} className="flex items-center gap-4">
+                <span className="w-10 h-10 shrink-0 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[var(--l-accent)]">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold text-white/85">{label}</span>
+                  <span className="block text-xs text-white/40">{text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* ── Right: login card ──────────────────────────────── */}
