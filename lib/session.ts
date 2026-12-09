@@ -108,4 +108,6 @@ export async function requireBranchAdmin(branch: BranchId): Promise<Session> {
 }
 
 /** Where a signed-in account lands after login. */
-export const homeFor = (s: Session) => (s.role === "admin" ? "/admin" : s.branch === "pos2" ? "/pos2" : "/pos1");
+// Only the owner (admin456) lands on the combined admin panel. A branch admin
+// (admin123 / admin789) goes straight to their own shop's billing screen.
+export const homeFor = (s: Session) => (isOwner(s) ? "/admin" : s.branch === "pos2" ? "/pos2" : "/pos1");

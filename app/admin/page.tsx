@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { getSession, isOwner } from "@/lib/session";
+import { getSession, homeFor, isOwner } from "@/lib/session";
 import { getShopProfile } from "@/lib/shop";
 import AdminPanel from "./admin-panel";
 
@@ -16,5 +16,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AdminPage() {
   const session = await getSession();
   if (session?.role !== "admin") redirect("/login");
+  if (!isOwner(session)) redirect(homeFor(session));
   return <AdminPanel adminName={session.display_name || session.id} owner={isOwner(session)} />;
 }
