@@ -191,7 +191,7 @@ export default function AdminPanel({ adminName, owner }: { adminName: string; ow
             {adminName.charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-bold truncate">{adminName}</p>
+            <p className="text-sm font-bold break-words">{adminName}</p>
             <p className="text-[10px] uppercase tracking-wider text-white/40 font-semibold">Administrator</p>
           </div>
           <button onClick={logout} className="ml-auto w-9 h-9 rounded-lg hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white cursor-pointer" title="Log out" aria-label="Log out">
@@ -358,8 +358,8 @@ function BranchCard({ b }: { b: BranchOverview }) {
           <img src={b.logo} alt="" className="max-w-full max-h-full object-contain" />
         </span>
         <div className="min-w-0">
-          <h2 className="font-black text-lg leading-tight truncate">{b.shopName}</h2>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-black/45 truncate">{b.tagline}</p>
+          <h2 className="font-black text-lg leading-tight break-words">{b.shopName}</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-black/45 break-words">{b.tagline}</p>
         </div>
         <span className="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider" style={{ backgroundColor: c.tint, color: c.textSoft }}>
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Operational
@@ -375,7 +375,7 @@ function BranchCard({ b }: { b: BranchOverview }) {
         ].map(([k, v]) => (
           <div key={k} className="rounded-2xl px-3 py-3 text-center" style={{ backgroundColor: c.tint }}>
             <p className="text-[10px] font-black uppercase tracking-wider text-black/50">{k}</p>
-            <p className="mt-1 text-sm sm:text-base font-black tabular-nums truncate">{v}</p>
+            <p className="mt-1 text-sm sm:text-base font-black tabular-nums break-words">{v}</p>
           </div>
         ))}
       </div>
@@ -556,7 +556,7 @@ function RosterRow({ a, isMe, branch, onChanged }: { a: Account; isMe: boolean; 
           </span>
           {isMe && <span className="text-[10px] font-semibold text-black/40">(you)</span>}
         </p>
-        <p className="text-xs text-black/45 font-medium truncate">Signs in with passcode · {a.id}</p>
+        <p className="text-xs text-black/45 font-medium break-words">Signs in with passcode · {a.id}</p>
         {error && <p className="text-xs text-red-600 font-semibold mt-0.5">{error}</p>}
       </div>
       <div className="ml-auto text-right">
@@ -627,8 +627,8 @@ function PasswordRow({ a, branch }: { a: Account; branch?: BranchOverview }) {
       <div className="flex items-center gap-3">
         <Avatar a={a} branch={branch} />
         <div className="w-28 shrink-0 min-w-0">
-          <p className="text-sm font-bold truncate">{a.display_name || a.id}</p>
-          <p className="text-[10px] font-semibold text-black/40 truncate">{branch ? `${branch.shopName}${a.role === "admin" ? " admin" : ""}` : "Owner"}</p>
+          <p className="text-sm font-bold break-words">{a.display_name || a.id}</p>
+          <p className="text-[10px] font-semibold text-black/40 break-words">{branch ? `${branch.shopName}${a.role === "admin" ? " admin" : ""}` : "Owner"}</p>
         </div>
         <PasswordInput value={pw} onChange={(v) => { setPw(v); setError(""); }} placeholder="New passcode" />
         <button
@@ -702,7 +702,7 @@ function AddAccount({ branches, owner, onCreated }: { branches: BranchOverview[]
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={b.logo} alt="" className="max-w-full max-h-full object-contain" />
                   </span>
-                  <span className="text-xs font-black truncate">{b.shopName}</span>
+                  <span className="text-xs font-black break-words">{b.shopName}</span>
                 </button>
               );
             })}
@@ -712,7 +712,7 @@ function AddAccount({ branches, owner, onCreated }: { branches: BranchOverview[]
         {role === "admin" && owner && (
           <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/[0.04] animate-in fade-in duration-200">
             {[...branches.map((b) => b.id), "all" as const].map((sc) => (
-              <button key={sc} type="button" onClick={() => setAdminScope(sc)} className={`h-9 px-1 rounded-lg text-[10px] font-bold uppercase tracking-wider truncate transition-all cursor-pointer ${adminScope === sc ? "bg-white shadow-sm text-black" : "text-black/50"}`}>
+              <button key={sc} type="button" onClick={() => setAdminScope(sc)} className={`min-h-9 px-1 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider leading-tight transition-all cursor-pointer ${adminScope === sc ? "bg-white shadow-sm text-black" : "text-black/50"}`}>
                 {sc === "all" ? "Owner · all" : `${branches.find((b) => b.id === sc)?.shopName ?? sc} only`}
               </button>
             ))}

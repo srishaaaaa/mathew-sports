@@ -159,7 +159,7 @@ export default function BillGeneratedModal({
           <div className="mt-1.5 space-y-1 max-h-28 overflow-y-auto pr-1">
             {bill.items.map((i, k) => (
               <div key={k} className="flex justify-between items-center text-xs">
-                <span className="font-semibold text-black truncate">
+                <span className="font-semibold text-black break-words">
                   {i.name} <span className="text-[10px] font-semibold text-black/40">× {i.qty}</span>
                 </span>
                 <span className="font-bold text-black shrink-0 pl-2">{inr(i.price * i.qty)}</span>

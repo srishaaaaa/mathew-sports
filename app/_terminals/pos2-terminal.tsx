@@ -2149,7 +2149,7 @@ export default function POS2Billing({ role, userName, shop: initialShop }: Termi
                       <span className="text-[#000000] font-semibold">
                         CUSTOMER
                       </span>
-                      <span className="font-bold text-[#000000] truncate max-w-[65%] text-right">
+                      <span className="font-bold text-[#000000] break-words max-w-[65%] text-right">
                         {customerName || "-"}
                       </span>
                     </div>
@@ -3340,7 +3340,7 @@ export default function POS2Billing({ role, userName, shop: initialShop }: Termi
                       </div>
                     </div>
                     <div
-                      className="text-xl font-black text-[#000000] mb-1 truncate"
+                      className="text-xl font-black text-[#000000] mb-1 break-words"
                       title={topProduct}
                     >
                       {topProduct}
@@ -3378,7 +3378,7 @@ export default function POS2Billing({ role, userName, shop: initialShop }: Termi
                         </div>
                       </div>
                       <div className="text-xl font-black text-[#000000] mb-1">{rupees(c.value)}</div>
-                      <div className="text-[9px] text-[#000000] font-semibold truncate" title={c.note}>{c.note}</div>
+                      <div className="text-[9px] text-[#000000] font-semibold break-words" title={c.note}>{c.note}</div>
                     </div>
                   ))}
                 </div>
@@ -4014,9 +4014,9 @@ export default function POS2Billing({ role, userName, shop: initialShop }: Termi
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[300] flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
           <div className="bg-[var(--brand-bg)] rounded-2xl shadow-2xl w-full max-w-4xl h-[90vh] sm:h-[85vh] flex flex-col overflow-hidden transform scale-100 animate-in zoom-in-95 duration-200">
             <div className="px-4 py-3 flex justify-between items-center bg-white border-b border-black/10 shrink-0">
-              <h3 className="font-bold text-sm uppercase tracking-wider flex items-center gap-2 text-[#000000] truncate">
+              <h3 className="font-bold text-sm uppercase tracking-wider flex items-center gap-2 text-[#000000] break-words">
                 <Printer className="w-4 h-4 text-[var(--brand-primary)] shrink-0" />
-                <span className="truncate">Invoice #{activeInvoiceId}</span>
+                <span className="break-words">Invoice #{activeInvoiceId}</span>
               </h3>
               <div className="flex items-center gap-2 shrink-0">
                 <button

@@ -745,7 +745,7 @@ function ReceiveBalanceModal({
           <div className="flex items-center gap-3 rounded-xl border border-black/[0.07] bg-black/[0.02] px-3 py-2.5">
             <span className="w-9 h-9 rounded-full bg-[var(--brand-primary)] text-[var(--brand-on-primary)] flex items-center justify-center text-sm font-black shrink-0">{initial}</span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-black text-black truncate">{o.customer_name}</p>
+              <p className="text-sm font-black text-black break-words">{o.customer_name}</p>
               <p className="text-[11px] font-semibold text-black/50">{o.customer_phone || "No phone"}</p>
             </div>
             {o.delivery_date && (
@@ -760,7 +760,7 @@ function ReceiveBalanceModal({
           <div className="rounded-xl border border-black/[0.07] divide-y divide-black/5 max-h-28 overflow-y-auto">
             {o.items.map((i, k) => (
               <div key={k} className="flex items-center justify-between px-3 py-2 text-xs">
-                <span className="font-bold text-black truncate">
+                <span className="font-bold text-black break-words">
                   {i.name} <span className="font-semibold text-black/40">× {i.qty}</span>
                 </span>
                 <span className="font-black text-black shrink-0 pl-2">{inr(i.price * i.qty)}</span>
