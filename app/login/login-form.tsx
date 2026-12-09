@@ -61,7 +61,7 @@ export default function LoginForm() {
   return (
     <main
       style={vars}
-      className="min-h-screen bg-[#0F0F0F] flex items-center justify-center p-6 relative overflow-hidden font-sans"
+      className="min-h-dvh bg-[#0F0F0F] flex items-center justify-center p-4 sm:p-6 relative overflow-hidden font-sans"
     >
       {/* Abstract background orbs */}
       <div
@@ -73,27 +73,27 @@ export default function LoginForm() {
         style={{ backgroundColor: orbB, animationDelay: "2s" }}
       />
 
-      <div className="relative z-10 w-full max-w-6xl flex flex-col lg:flex-row items-center gap-12 lg:gap-20 py-8">
+      <div className="relative z-10 w-full max-w-6xl flex flex-col lg:flex-row items-center gap-8 lg:gap-20 py-4 sm:py-8">
         {/* ── Left: branding ─────────────────────────────────── */}
         <div className="w-full lg:w-1/2 flex flex-col items-center lg:items-start text-center lg:text-left">
-          <div className="w-20 h-20 rounded-3xl border border-white/10 shadow-2xl mb-8 flex items-center justify-center bg-gradient-to-br from-[var(--l-accent)] to-[var(--l-accent-dark)] text-[var(--l-on-accent)] hover:scale-105 transition-transform duration-500 animate-in fade-in zoom-in-90">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl mb-5 sm:mb-8 flex items-center justify-center bg-gradient-to-br from-[var(--l-accent)] to-[var(--l-accent-dark)] text-[var(--l-on-accent)] hover:scale-105 transition-transform duration-500 animate-in fade-in zoom-in-90">
             <ScanBarcode className="w-10 h-10" strokeWidth={2} />
           </div>
 
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full mb-6 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full mb-4 sm:mb-6 backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-[var(--l-accent)] animate-pulse transition-colors duration-500" />
             <span className="text-[10px] font-bold text-white/80 tracking-widest uppercase">
               System Online
             </span>
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/40 tracking-tight leading-[1.1] mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white via-white/90 to-white/40 tracking-tight leading-[1.1] mb-3 sm:mb-6">
             POS Billing <br /> System.
           </h1>
-          <p className="text-white/50 text-base md:text-lg font-medium leading-relaxed max-w-md mb-8">
+          <p className="text-white/50 text-base md:text-lg font-medium leading-relaxed max-w-md mb-2 lg:mb-8">
             Manage sales, invoices and reports from one fast, simple portal.
           </p>
-          <ul className="space-y-4 text-left">
+          <ul className="hidden lg:block space-y-4 text-left">
             {FEATURES.map(({ icon: Icon, label, text }) => (
               <li key={label} className="flex items-center gap-4">
                 <span className="w-10 h-10 shrink-0 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[var(--l-accent)]">
@@ -109,8 +109,8 @@ export default function LoginForm() {
         </div>
 
         {/* ── Right: login card ──────────────────────────────── */}
-        <div className="w-full lg:w-1/2 max-w-md">
-          <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] p-8 md:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.5)] relative overflow-hidden group">
+        <div className="w-full lg:w-1/2 max-w-md mx-auto">
+          <div className="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 shadow-[0_20px_70px_rgba(0,0,0,0.5)] relative overflow-hidden group">
             {/* card internal glow */}
             <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full blur-[60px] opacity-0 group-hover:opacity-25 transition-opacity duration-700 bg-[var(--l-accent)]" />
 

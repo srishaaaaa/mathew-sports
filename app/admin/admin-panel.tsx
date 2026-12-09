@@ -316,7 +316,7 @@ function Overview({
         <p className="text-[11px] font-semibold text-black/35">Each branch runs its own products, orders and invoices</p>
       </div>
 
-      <div className={`grid gap-5 ${shown.length > 1 ? "lg:grid-cols-2" : ""}`}>
+      <div className={`grid grid-cols-1 gap-5 ${shown.length > 1 ? "lg:grid-cols-2" : ""}`}>
         {!data
           ? [0, 1].map((i) => <div key={i} className="h-[430px] rounded-3xl bg-white border border-black/5 animate-pulse" />)
           : shown.map((b) => <BranchCard key={b.id} b={b} />)}
@@ -493,7 +493,7 @@ function Staff({ branches, owner }: { branches: BranchOverview[]; owner: boolean
         )}
       </Card>
 
-      <div className="grid xl:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         <AddAccount branches={branches} owner={owner} onCreated={load} />
         <Card title="Change passcodes" subtitle="Takes effect immediately — that person is signed out everywhere.">
           <ul className="divide-y divide-black/5">
