@@ -271,10 +271,10 @@ function Overview({
 
   return (
     <div className="animate-in fade-in duration-300">
-      <header className="flex flex-wrap items-start justify-between gap-4 mb-7">
-        <div>
-          <div className="flex items-center gap-3">
-            <h1 className="text-[28px] font-black text-black tracking-tight">{single ? single.shopName : "Business Overview"}</h1>
+      <header className="flex items-start justify-between gap-3 mb-6 sm:mb-7">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h1 className="text-2xl sm:text-[28px] font-black text-black tracking-tight">{single ? single.shopName : "Business Overview"}</h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black uppercase tracking-wider">
               <span className="relative flex w-1.5 h-1.5">
                 <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping opacity-60" />
@@ -291,9 +291,10 @@ function Overview({
         <button
           onClick={onRefresh}
           disabled={refreshing}
-          className="flex items-center gap-2 h-10 px-4 rounded-xl bg-white border border-black/10 shadow-sm text-sm font-bold hover:border-black/25 transition-colors disabled:opacity-60 cursor-pointer"
+          aria-label="Refresh"
+          className="shrink-0 flex items-center justify-center gap-2 h-10 w-10 sm:w-auto sm:px-4 rounded-xl bg-white border border-black/10 shadow-sm text-sm font-bold hover:border-black/25 transition-colors disabled:opacity-60 cursor-pointer"
         >
-          <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} /> Refresh
+          <RefreshCw className={`w-4 h-4 ${refreshing ? "animate-spin" : ""}`} /> <span className="hidden sm:inline">Refresh</span>
         </button>
       </header>
 
@@ -311,7 +312,7 @@ function Overview({
         <StatTile loading={!data} icon={<Package className="w-4 h-4" />} label="Products in catalogue" value={String(sum("products"))} note={single ? "This branch" : "Across both branches"} />
       </div>
 
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between mb-3">
         <p className="text-[11px] font-black uppercase tracking-[0.18em] text-black/45">Branches</p>
         <p className="text-[11px] font-semibold text-black/35">Each branch runs its own products, orders and invoices</p>
       </div>
@@ -328,9 +329,9 @@ function Overview({
 function StatTile({ icon, label, value, note, loading }: { icon: React.ReactNode; label: string; value: string; note: string; loading: boolean }) {
   return (
     <div className="bg-white border border-black/10 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
-      <div className="flex items-center justify-between text-black/45">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-black">{label}</p>
-        <span className="w-7 h-7 rounded-lg bg-[var(--a-tint)] text-[var(--a)] flex items-center justify-center">{icon}</span>
+      <div className="flex items-start justify-between gap-2 text-black/45 min-h-8">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-black leading-snug pt-1">{label}</p>
+        <span className="w-7 h-7 shrink-0 rounded-lg bg-[var(--a-tint)] text-[var(--a)] flex items-center justify-center">{icon}</span>
       </div>
       {loading ? (
         <div className="mt-3 h-8 w-28 rounded-lg bg-black/5 animate-pulse" />
@@ -352,16 +353,16 @@ function BranchCard({ b }: { b: BranchOverview }) {
       style={{ borderColor: c.primary }}
     >
       {/* Header */}
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <span className="w-12 h-12 rounded-2xl border border-black/10 p-1 flex items-center justify-center overflow-hidden shrink-0" style={{ backgroundColor: b.logoBg }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={b.logo} alt="" className="max-w-full max-h-full object-contain" />
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1 basis-40">
           <h2 className="font-black text-lg leading-tight break-words">{b.shopName}</h2>
           <p className="text-[11px] font-semibold uppercase tracking-wider text-black/45 break-words">{b.tagline}</p>
         </div>
-        <span className="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider" style={{ backgroundColor: c.tint, color: c.textSoft }}>
+        <span className="sm:ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider" style={{ backgroundColor: c.tint, color: c.textSoft }}>
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Operational
         </span>
       </div>
@@ -381,7 +382,7 @@ function BranchCard({ b }: { b: BranchOverview }) {
       </div>
 
       {/* Open advance orders — deposits are held, not yet revenue. */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-dashed border-black/15 px-4 py-2.5 text-xs">
+      <div className="flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2 rounded-2xl border border-dashed border-black/15 px-4 py-2.5 text-xs">
         <span className="font-black uppercase tracking-wider text-black/50">Advance orders</span>
         <span className="font-semibold text-black/70">
           {b.advanceOpen} open · <b className="text-black">{inr(b.advanceDue)}</b> balance due · {inr(b.advanceHeld)} deposits held
