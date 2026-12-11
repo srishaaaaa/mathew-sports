@@ -15,6 +15,7 @@ import {
   ScanBarcode,
 } from "lucide-react";
 import { loginAction } from "./actions";
+import InstallPrompt, { LOGIN_AT_KEY, NEUTRAL_BRAND } from "@/app/install-prompt";
 
 // Neutral, shop-agnostic palette.
 const vars = {
@@ -45,6 +46,7 @@ export default function LoginForm() {
     try {
       const res = await loginAction({ passcode });
       if (res.ok) {
+        try { localStorage.setItem(LOGIN_AT_KEY, String(Date.now())); } catch {}
         window.location.assign(res.redirect);
         return; // keep the spinner while the next page loads
       }
@@ -193,6 +195,7 @@ export default function LoginForm() {
           </p>
         </div>
       </div>
+      <InstallPrompt brand={NEUTRAL_BRAND} />
     </main>
   );
 }

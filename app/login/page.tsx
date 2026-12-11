@@ -14,8 +14,9 @@ export const metadata: Metadata = {
   title: "Sign in · POS Billing System",
   description: "POS Billing System",
   applicationName: "POS Billing System",
+  manifest: "/neutral/manifest.webmanifest",
   appleWebApp: { title: "POS Billing System" },
-  icons: { icon: ICON, apple: ICON },
+  icons: { icon: ICON, apple: "/neutral/apple-icon.png" },
 };
 
 // Neutral sign-in screen: no shop branding. The passcode decides where you go.

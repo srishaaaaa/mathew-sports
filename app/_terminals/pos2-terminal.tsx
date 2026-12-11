@@ -39,6 +39,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import InstallAppButton from "@/app/install-app-button";
+import InstallPrompt from "@/app/install-prompt";
 import { BRANCH } from "@/lib/branches/pos2";
 import {
   createProductAction,
@@ -1721,6 +1722,7 @@ export default function POS2Billing({ role, userName, shop: initialShop }: Termi
               </h1>
             </div>
             <InstallAppButton appName={`${shop.shopName} POS`} />
+            <InstallPrompt brand={{ shopName: shop.shopName, logo: shop.logoMark, logoBg: shop.logoBackground }} />
           </div>
 
           {/* OFFLINE / ONLINE Toggle (only shown when billing tab is active) */}

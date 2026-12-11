@@ -26,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import type { Account, Role } from "@/lib/accounts";
+import InstallPrompt, { NEUTRAL_BRAND } from "@/app/install-prompt";
 import type { BranchId } from "@/lib/branches/types";
 import {
   adminLogoutAction,
@@ -227,6 +228,8 @@ export default function AdminPanel({ adminName, owner }: { adminName: string; ow
         <footer className="py-5 text-center text-[11px] font-semibold text-black/40">
           Powered by Cenexa Systems © 2026
         </footer>
+        {/* For 3 minutes after signing in, until the app is installed; back every 30 s if closed. */}
+        <InstallPrompt brand={NEUTRAL_BRAND} withinMsOfLogin={3 * 60_000} snoozeMs={30_000} />
       </main>
     </div>
   );
